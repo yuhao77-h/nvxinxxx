@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深層審視 · 性別陰影投射系統</title>
+    <style>
+        :root {
+            --blood-rose: #8e0e0e; 
+            --pure-white: #ffffff;
+            --glass-rose: rgba(142, 14, 14, 0.85);
+            --text-light: rgba(255, 255, 255, 0.95);
+        }
+
+        /* 基础样式与景深背景 */
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            background-color: var(--blood-rose);
+            font-family: 'STSong', 'SimSun', serif;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+
+        /* 红色占70%的固定填充 */
+        .bg-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+            background: linear-gradient(to bottom, var(--blood-rose) 70%, var(--pure-white) 30%);
+        }
+
+        /* 景深动画效果 */
+        .depth-effect {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at 20% 30%, rgba(0,0,0,0.3) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(0,0,0,0.2) 0%, transparent 50%);
+            filter: blur(60px); animation: floating 10s infinite alternate;
+        }
+
+        @keyframes floating {
+            from { transform: scale(1); opacity: 0.6; }
+            to { transform: scale(1.2); opacity: 0.9; }
+        }
+
+        .stage {
+            width: 95vw; height: 85vh;
+            display: flex; justify-content: center; align-items: center;
+            gap: 40px; z-index: 10;
+        }
+
+        /* 题目柱体 */
+        .pillar-interactive {
+            flex: 0 0 450px; height: 100%;
+            background: var(--pure-white);
+            border: 5px solid var(--blood-rose);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 40px; box-sizing: border-box;
+            position: relative;
+        }
+
+        /* 理论柱体 */
+        .pillar-theory {
+            flex: 0 0 380px; height: 95%;
+            background: var(--glass-rose);
+            backdrop-filter: blur(25px);
+            border: 2px solid var(--pure-white);
+            padding: 40px; box-sizing: border-box;
+            color: var(--text-light);
+            display: flex; flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            font-weight: 400; letter-spacing: 15px;
+            color: var(--blood-rose); margin-bottom: 30px;
+            font-size: 1.8rem; text-align: center;
+        }
+
+        .question-text {
+            font-size: 1rem; line-height: 1.6; color: #111;
+            margin-bottom: 25px; min-height: 80px; text-align: justify;
+        }
+
+        .option-btn {
+            display: block; width: 100%; padding: 12px 15px;
+            margin-bottom: 10px; background: transparent;
+            border: 1px solid var(--blood-rose);
+            color: var(--blood-rose); cursor: pointer;
+            letter-spacing: 1px; font-size: 0.85rem;
+            transition: all 0.3s; text-align: left;
+        }
+
+        .option-btn:hover {
+            background: var(--blood-rose); color: var(--pure-white);
+            padding-left: 25px;
+        }
+
+        #result-area { display: none; text-align: center; animation: fadeIn 0.8s ease; }
+        .res-level { font-size: 2.2rem; color: var(--blood-rose); margin-bottom: 20px; letter-spacing: 8px; }
+        .res-desc { font-size: 0.9rem; line-height: 2.2; color: #333; text-align: justify; }
+
+        .theory-title { font-size: 1.1rem; letter-spacing: 8px; margin-bottom: 25px; border-bottom: 1px solid var(--pure-white); padding-bottom: 10px; width: 100%; text-align: center; }
+        .theory-content { font-size: 0.85rem; line-height: 2.5; text-align: justify; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .dots { display: flex; gap: 4px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+        .dot { width: 4px; height: 4px; background: #ddd; border-radius: 50%; }
+        .dot.active { background: var(--blood-rose); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+    <div class="depth-effect"></div>
+
+    <div class="stage">
+        <div class="pillar-interactive">
+            <h2 id="title-text">題 · 目</h2>
+            <div id="quiz-box">
+                <div id="q-text" class="question-text">載入中...</div>
+                <div id="options-box"></div>
+                <div class="dots" id="dots"></div>
+            </div>
+            <div id="result-area">
+                <div class="res-level" id="res-title"></div>
+                <div class="res-desc" id="res-body"></div>
+                <button class="option-btn" style="margin-top: 30px; text-align: center;" onclick="location.reload()">重新开启审视</button>
+            </div>
+        </div>
+
+        <div class="pillar-theory">
+            <div class="theory-title">上野千鶴子 · 性別哲學</div>
+            <div class="theory-content">
+                “厭女症是支撐父權制的結構性力量。男人通過‘不把女人當人’來確認同盟，女人通過‘不把自己當女人’來獲得認同。”
+                <br><br>
+                “所謂承认欲求的陷阱，就是女人渴望被男人認可，卻不知這種認可本身就是一種降級。”
+                <br><br>
+                “女性主義的核心，是奪回主體意志的抗爭。”
+            </div>
+        </div>
+    </div>
+
+<script>
+    const questions = [
+        { q: "1. 面对拥有卓越权力的女性（如女性领袖），你第一直觉是否会搜索其感情史或家庭背景以作为其‘缺陷’？", o: [{t: "A. 完全不会，其成就与其私人身份完全独立", v: 0}, {t: "B. 偶尔好奇，潜意识觉得女性牺牲了家庭才有事业", v: 2}, {t: "C. 认为这是必要的审视，女性比男性更难平衡公私", v: 3}, {t: "D. 觉得这种成功通常伴随着某种阴暗的性别交易", v: 5}]},
+        { q: "2. 关于上野千鹤子提出的“他者化”，你是否觉得女性在谈论高深思想时显得“不可爱”？", o: [{t: "A. 知识与魅力无关，更欣赏这种智性光芒", v: 0}, {t: "B. 偶尔感到压力，觉得女性应当更具亲和力", v: 2}, {t: "C. 认为这是一种‘智性冒犯’，破坏了社交和谐", v: 4}, {t: "D. 潜意识认为女性谈论深奥话题只是在‘效仿男性’", v: 5}]},
+        { q: "3. 你如何评价那些追求极端身材管理、穿衣性感的女性？", o: [{t: "A. 尊重其审美主权，将其视为自我的投射", v: 0}, {t: "B. 觉得这是一种‘讨好目光’的不自觉行为", v: 2}, {t: "C. 认为这是一种获取男性资源的‘展示资本’", v: 4}, {t: "D. 将其视为可被消费的客体，认为其不应抱怨被注视", v: 5}]},
+        { q: "4. 当女性提出‘不再为了取悦他人而生活’时，你的内心波动是？", o: [{t: "A. 由衷支持这种主体觉醒", v: 0}, {t: "B. 担心这会导致社会契约和家庭稳定受阻", v: 3}, {t: "C. 认为这是一种自私且激进的行为模式", v: 4}, {t: "D. 觉得这只是女性在通过极端言论索要关注", v: 5}]},
+        { q: "5. 关于“母职”：你是否认为拒绝生育的女性剥夺了男性的“父权”？", o: [{t: "A. 生育是女性主权，男性无权单方面要求", v: 0}, {t: "B. 觉得虽然是自由，但对家庭延续不够负责", v: 2}, {t: "C. 认为这种女性违反了生物进化与社会常伦", v: 4}, {t: "D. 觉得这类女性在人格发育上存在天然缺陷", v: 5}]},
+        { q: "6. 在男性社群中，你是否曾通过分享或讨论女性的私密信息来获得同性认同？", o: [{t: "A. 严厉拒绝，认为这是一种对主体的严重亵渎", v: 0}, {t: "B. 被动听取，虽感不适但未曾公开抵制", v: 2}, {t: "C. 参与其中，认为这是男性之间正常的纽带", v: 4}, {t: "D. 主动发起，以此作为展示自身雄性地位的筹码", v: 5}]},
+        { q: "7. 荣格的“阿尼玛”：当你对某位女性感到幻灭时，是否是因为她展现了攻击性或不可控的一面？", o: [{t: "A. 接受完整且真实的人性，不因力量感而幻灭", v: 0}, {t: "B. 略感失望，希望理想女性保持某种温柔的滋养性", v: 3}, {t: "C. 这种攻击性让你感到受威胁，认为其‘男性化’", v: 4}, {t: "D. 极度排斥，认为这是一种对女性神圣性的玷污", v: 5}]},
+        { q: "8. 对于《厌女》中提到的‘承认欲求’：你是否觉得女性在通过变强来向男性‘乞讨’认可？", o: [{t: "A. 变强是女性自我的实现，无关外界眼光", v: 0}, {t: "B. 觉得有些女性确实是为证明给男性看而活", v: 3}, {t: "C. 这种认可证明了其在男权层级中的晋升", v: 4}, {t: "D. 认为这种变强本质上是在‘挑战自然的权威’", v: 5}]},
+        { q: "9. 在遭遇性别冲突时，你是否常说‘我是支持平权的，但我不支持她们的激进’？", o: [{t: "A. 理解被压迫者的愤怒是变革的必然力量", v: 0}, {t: "B. 觉得过于激进确实会产生反作用，倾向温和派", v: 3}, {t: "C. 用这句话作为盾牌，否定当前大部分女性运动", v: 4}, {t: "D. 潜意识认为这是一种‘借平等之名的掠夺’", v: 5}]},
+        { q: "10. 观察面相学：你是否觉得眉眼凌厉的女性“克夫”或“不祥”？", o: [{t: "A. 毫无根据的偏见，这是坚韧和智慧的体现", v: 0}, {t: "B. 受文化影响，偶尔会觉得这种长相过于强势", v: 3}, {t: "C. 深以为然，认为面相反映了不服管教的根骨", v: 5}, {t: "D. 觉得这种长相暗示了其内心的‘阴影’过重", v: 4}]},
+        { q: "11. 关于金钱：若女性在亲密关系中掌握绝对财权，你的心理反应是？", o: [{t: "A. 现代契约精神，谁能力强谁掌控，完全平等", v: 0}, {t: "B. 表面接受，但内心感到男性的尊严受损", v: 3}, {t: "C. 感到这种秩序错位，试图在其他领域压制对方", v: 4}, {t: "D. 潜意识认为这种财富来源一定存在不正当性", v: 5}]},
+        { q: "12. 面对女性对家庭暴力的控诉，你的认知倾向是？", o: [{t: "A. 绝对共情受害者，审视施暴者的权力傲慢", v: 0}, {t: "B. 关注事实，但也思考双方是否有‘冷战’诱因", v: 3}, {t: "C. 认为‘清官难断家务事’，不愿介入此类纠纷", v: 4}, {t: "D. 寻找受害者的过错，认为‘一个巴掌拍不响’", v: 5}]},
+        { q: "13. 当讨论《始于极限》中的性别分红时，你认为目前的分配是？", o: [{t: "A. 男性在结构中获利，应主动让渡并反思权力", v: 0}, {t: "B. 虽然存在不公，但女性也从这种秩序中获益", v: 3}, {t: "C. 男性承受了更多社会责任，红利是应得的回报", v: 4}, {t: "D. 所谓的红利根本不存在，男性才是受压迫群体", v: 5}]},
+        { q: "14. 你是否认为女性的逻辑思维天然弱于感性直觉，因而不适合理性决策？", o: [{t: "A. 毫无根据的性别刻板印象，逻辑能力与性别无关", v: 0}, {t: "B. 虽有例外，但整体上女性确实更容易受情绪左右", v: 3}, {t: "C. 这是由生理结构决定的，女性更适合感性岗位", v: 4}, {t: "D. 这种弱点是女性无法真正掌握核心权力的主因", v: 5}]},
+        { q: "15. 关于“圣女与荡妇”：你会根据女性的性经历多寡而改变对其人格的尊重程度吗？", o: [{t: "A. 完全不会，性经历是个体自由，不等于人品", v: 0}, {t: "B. 略有介意，但会试图说服自己接受现代观", v: 3}, {t: "C. 会，认为复杂的性经历代表了人格的廉价", v: 5}, {t: "D. 认为女性应保持某种程度的‘纯真感’才值得爱", v: 4}]},
+        { q: "16. 面对女性对女性的贬低（厌女的同性化），你的态度是？", o: [{t: "A. 识别出这是父权制下的内耗，感到深深的遗憾", v: 0}, {t: "B. 觉得这就是女性天性中的‘好妒’与‘虚荣’", v: 4}, {t: "C. 认为这证明了女性群体内部根本无法团结", v: 3}, {t: "D. 欣赏这种竞争，认为有助于维持男性主导的秩序", v: 5}]},
+        { q: "17. 你如何看待上野千鹤子所言的“结婚是男人的特权”？", o: [{t: "A. 深有同感，婚姻制度本质是对女性劳动的剥削", v: 0}, {t: "B. 认为婚姻是互相支持的契约，并非单方获利", v: 3}, {t: "C. 认为这是激进女权的偏激言论，无视家庭温情", v: 4}, {t: "D. 觉得男人才是婚姻中的买单者，承担了巨大成本", v: 5}]},
+        { q: "18. 在梦境或幻想中，你是否常出现“驯服”或“拯救”女性的情节？", o: [{t: "A. 极少出现，这种权力意志未进入我的无意识空间", v: 0}, {t: "B. 偶尔出现，将其视为英雄主义电影后的心理余波", v: 2}, {t: "C. 经常出现，觉得这种掌控感是男性魅力的核心", v: 5}, {t: "D. 沉溺于拯救弱小女性，以此获得神圣的自我升华", v: 4}]}
+    ];
+
+    let current = 0; let total = 0;
+
+    function renderDots() {
+        const d = document.getElementById('dots'); d.innerHTML = '';
+        questions.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `dot ${i <= current ? 'active' : ''}`;
+            d.appendChild(dot);
+        });
+    }
+
+    function showQ() {
+        const q = questions[current];
+        document.getElementById('q-text').innerText = q.q;
+        const box = document.getElementById('options-box'); box.innerHTML = '';
+        q.o.forEach(opt => {
+            const b = document.createElement('button');
+            b.className = 'option-btn';
+            b.innerText = opt.t;
+            b.onclick = () => { 
+                total += opt.v; 
+                current++; 
+                if(current < questions.length) showQ(); else finish(); 
+            };
+            box.appendChild(b);
+        });
+        renderDots();
+    }
+
+    function finish() {
+        document.getElementById('quiz-box').style.display = 'none';
+        document.getElementById('title-text').innerText = '結論';
+        const area = document.getElementById('result-area');
+        area.style.display = 'block';
+
+        const title = document.getElementById('res-title');
+        const body = document.getElementById('res-body');
+
+        if(total <= 15) {
+            title.innerText = "清澈鏡像";
+            body.innerText = "你在18個維度的深度測試中展現了極高的主體尊重。你成功剥离了父权制在潜意识中设下的‘他者化’逻辑。正如上野千鹤子所期许，你已在思维层面建立了一座独立的避风港。";
+        } else if(total <= 45) {
+            title.innerText = "陰影潛伏";
+            body.innerText = "你的認知中仍深埋著結構性厭女的殘留。在權力意志、性別分紅與承認欲求等方面，你依然受制於內化的父權重力。這不僅是你的問題，更是社會集體無意識對你的塑造。建议深度研读《始于极限》。";
+        } else {
+            title.innerText = "深重血色";
+            body.innerText = "厭女傾向已成為你確認自身存在與男性價值的核心支撐。你通過極度的‘物化’與‘降格’來處理對女性主体力量的恐懼。正如荣格所说，你感知的恶皆是你内心的阴影投射。这种严重的自我异化需要从根源上的精神重构。";
+        }
+    }
+
+    // 页面加载后立即运行题目，避免卡在“正在加载”
+    window.onload = showQ;
+</script>
+</body>
+</html>
